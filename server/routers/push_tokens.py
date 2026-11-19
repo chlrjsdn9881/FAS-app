@@ -14,6 +14,6 @@ async def register_token(body: dict, db: Session = Depends(get_db), current_user
     db.execute(text(
         "INSERT INTO push_tokens (token, admin_id) VALUES (:t, :a) "
         "ON DUPLICATE KEY UPDATE admin_id=:a"
-    ), {"t": token, "a": current_user.get("admin_id") or current_user.get("id")})
+    ), {"t": token, "a": int(current_user["sub"])})
     db.commit()
     return {"success": True}
